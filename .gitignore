@@ -1,0 +1,11 @@
+node_modules/
+.npm-cache/
+dist/
+.DS_Store
+.env
+.env.*
+!.env.example
+data/
+*.log
+ops/*.plist
+!ops/*.plist.example

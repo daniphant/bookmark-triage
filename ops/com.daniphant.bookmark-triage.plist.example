@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.daniphant.bookmark-triage</string>
+
+    <key>ProgramArguments</key>
+    <array>
+      <string>/opt/homebrew/bin/pnpm</string>
+      <string>daemon</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/daniphant/Projects/bookmark-triage</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+      <key>PORT</key>
+      <string>4317</string>
+      <key>BOOKMARK_STORE_PATH</key>
+      <string>/Users/daniphant/Projects/bookmark-triage/data/bookmarks.json</string>
+      <key>EVENT_STORE_PATH</key>
+      <string>/Users/daniphant/Projects/bookmark-triage/data/events.json</string>
+      <key>X_SYNC_INTERVAL_MS</key>
+      <string>600000</string>
+      <key>X_SYNC_MAX_PAGES</key>
+      <string>3</string>
+      <key>X_API_USER_ID</key>
+      <string>replace-me</string>
+      <key>X_API_ACCESS_TOKEN</key>
+      <string>replace-me</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/daniphant/Projects/bookmark-triage/data/daemon.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/daniphant/Projects/bookmark-triage/data/daemon.error.log</string>
+  </dict>
+</plist>

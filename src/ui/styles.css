@@ -1,0 +1,357 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  color: #191714;
+  background: #f4f0e8;
+  font-family: "IBM Plex Sans", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #191714;
+  --muted: #6e675b;
+  --paper: #fbf8f1;
+  --line: #d8d0c0;
+  --green: #1f7a5a;
+  --red: #b6402b;
+  --blue: #275f9f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(90deg, rgba(25, 23, 20, 0.04) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(25, 23, 20, 0.04) 1px, transparent 1px),
+    var(--paper);
+  background-size: 28px 28px;
+}
+
+button,
+a {
+  color: inherit;
+}
+
+button {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.shell {
+  width: min(1360px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 30px 0 46px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  padding: 18px 0 26px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Newsreader", serif;
+  letter-spacing: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(2.3rem, 7vw, 5.8rem);
+  line-height: 0.88;
+  max-width: 780px;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 2rem;
+}
+
+.actions,
+.bookmarkActions {
+  display: flex;
+  gap: 8px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.metric,
+.panel,
+.bookmark,
+.empty,
+.notice {
+  background: rgba(251, 248, 241, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.metric {
+  min-height: 118px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 8px 10px;
+}
+
+.metricIcon {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+}
+
+.metric span {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.metric strong {
+  grid-column: 1 / -1;
+  align-self: end;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.metric.hot strong {
+  color: var(--red);
+}
+
+.metric.cool strong {
+  color: var(--green);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  align-items: start;
+}
+
+.review,
+.side {
+  display: grid;
+  gap: 14px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pill {
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 700;
+}
+
+.bookmark {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  padding: 18px;
+  border-left: 6px solid var(--blue);
+}
+
+.bookmark.primary {
+  min-height: 320px;
+  border-left-color: var(--red);
+  padding: 24px;
+}
+
+.bookmarkMeta,
+.analysis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.bookmark h3 {
+  margin: 10px 0;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  line-height: 0.98;
+}
+
+.bookmark:not(.primary) h3 {
+  font-size: 1.35rem;
+  line-height: 1.05;
+}
+
+.bookmark p {
+  color: #3f3a33;
+  max-width: 74ch;
+}
+
+.analysis {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.bookmarkActions {
+  align-items: start;
+}
+
+.bookmarkActions a,
+.bookmarkActions button {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--ink);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.bookmarkActions a {
+  background: transparent;
+}
+
+.bookmarkActions button:last-child {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.queue {
+  display: grid;
+  gap: 10px;
+}
+
+.panel {
+  padding: 16px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 270px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fffdf7;
+  color: var(--ink);
+  padding: 12px;
+  font: 0.86rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  margin-bottom: 12px;
+}
+
+.signal {
+  margin-bottom: 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.empty {
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.empty p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.notice {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 700;
+}
+
+.notice.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+@media (max-width: 920px) {
+  .topbar,
+  .workspace,
+  .bookmark {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    display: grid;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace {
+    display: grid;
+  }
+
+  .bookmarkActions {
+    justify-content: start;
+  }
+}
+
+@media (max-width: 560px) {
+  .shell {
+    width: min(100% - 20px, 1360px);
+    padding-top: 16px;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+}
